@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133549-BAA7-VasilyevSubcriticalPeriodicBoundedQuestion79a",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$ and every set $S$ of positive integers periodic modulo $2^k$, suppose $\\pi_C(S)<\\log_3 2$ for every closed class $C$ of the residue graph $R_k(S)$. Must every positive-integer orbit of $T_S$ be bounded? In terms of the iterates, the conclusion is\n$$\n\\forall x\\in\\mathbb{Z}_{>0}\\ \\exists B\\in\\mathbb{Z}_{\\ge 0}\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad T_S^n(x)\\le B\n$$",
+          "title": "Vasilyev’s Question 7.9(a) on bounded orbits of subcritical periodic up-down maps",
+          "value": "The finite residue chain predicts descent below the starting value for a set of starting values of density one. The question asks whether its stationary frequencies also suffice to rule out escape to infinity for each individual orbit. The odd up-set recovers the no-divergence part of the Collatz conjecture."
+        },
+        "zh": {
+          "statement": "对任意整数 $k\\ge 1$ 和任意模 $2^k$ 周期的正整数集 $S$，假设剩余类图 $R_k(S)$ 的每个闭类 $C$ 都满足 $\\pi_C(S)<\\log_3 2$。问 $T_S$ 的每条正整数轨道是否都有界？用迭代表示，所问的结论是\n$$\n\\forall x\\in\\mathbb{Z}_{>0}\\ \\exists B\\in\\mathbb{Z}_{\\ge 0}\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad T_S^n(x)\\le B\n$$",
+          "title": "亚临界周期集的上升—下降映射轨道是否都有界（瓦西里耶夫问题 7.9(a)）",
+          "value": "在亚临界条件下，有限剩余类链给出密度为一的起点最终低于自身的结论。本题问这些平稳频率能否进一步排除任一轨道趋于无穷大的可能性。取奇数为上升步集合，即得到 Collatz 轨道不发散的问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.9(a) under “Typical and periodic sets,” printed and PDF p. 33.",
+        "path": "README.md",
+        "prior_credit": "Vasilyev’s Theorem 5.9(a) proves that under the same hypotheses the set of starting values that eventually fall below themselves has natural density one. Theorem 5.11 and Corollary 5.12 prove boundedness under the stronger uniform-descent condition of Definition 5.10.",
+        "revision": "79ee9134003c4b90e67422701003b33e054e6159",
+        "sha256": "4d02e0dc60ea80c3a576c50ac947e376f1e8f10eea2579b99b22c272063c94ed"
+      },
+      "state": "preparing",
+      "target_digest": "0d7e1358e1e49e544f94b480129de8d6865449f9241c75325ff046cc93334760"
+    }
+  }
 }
