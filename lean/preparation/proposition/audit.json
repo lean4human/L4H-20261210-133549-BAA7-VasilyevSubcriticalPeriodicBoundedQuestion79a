@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 1 the modulus is two. The encoding includes the zero residue and permits both the empty and full subsets.",
+      "clause": "periodic-domain",
+      "conclusion": "Every permitted periodic set is encoded by a Finset of residues and each such Finset defines a permitted positive-integer set.",
+      "definitions": "Fin (2 ^ k) represents the residue group. Testing membership in the residue subset specifies the entire positive-integer set.",
+      "dependencies": "This uses the periodicity convention on page 5 and the finite residue vertex set of Definition 5.3 on page 21.",
+      "hypotheses": "The exponent bound supplies the even modulus of Definition 5.3. The periodicity convention makes membership depend solely on the residue.",
+      "nonvacuity": "The empty up-set is an admitted choice at every k ≥ 1 and has stationary up-mass zero in every closed class.",
+      "quantifiers": "The outer quantifiers range over every natural k with 1 ≤ k and every subset of the residues modulo 2^k.",
+      "scope_and_credit": "Vasilyev’s Question 7.9 introduces this periodicity premise for all three lettered parts. The target registers part (a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For x = 1 the down branch fixes 1 and the up branch gives 2. Even inputs are divided exactly in either branch.",
+      "clause": "up-down-step",
+      "conclusion": "Both formulas agree with Definition 1.1 on positive inputs and produce a positive integer, so all iterates stay in the source domain.",
+      "definitions": "For every natural m, natural-number division (m + 1) / 2 equals the ceiling of m / 2. The two branches use m = 3x and m = x.",
+      "dependencies": "The residue function computes the least nonnegative representative and the numerator is divided in the natural numbers.",
+      "hypotheses": "Membership of the current residue in the chosen set selects the up branch, and its complement selects the down branch.",
+      "nonvacuity": "The empty up-set realizes the down step at all inputs, and the odd up-set realizes both branches.",
+      "quantifiers": "The same deterministic step applies to every positive input for each universally quantified choice of up residues.",
+      "scope_and_credit": "Definition 1.1 and equation (1.1) give Vasilyev’s one-step up-down map. The odd up-set specializes it to the Collatz map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero residue uses M, so the step used in the graph construction is on a positive integer.",
+      "clause": "positive-representative",
+      "conclusion": "Each representative is the unique positive integer at most M in its residue class, as required by Definition 5.3.",
+      "definitions": "The representative equals the Fin value when positive and equals the modulus when the Fin value is zero.",
+      "dependencies": "The range of Fin is from zero to M minus one, and the residue of M modulo M is zero.",
+      "hypotheses": "The modulus M = 2^k defines the residue domain and the upper endpoint of the representative interval.",
+      "nonvacuity": "Every residue has such a representative, including both residues at the smallest admitted modulus.",
+      "quantifiers": "A positive representative is assigned to every graph vertex before its outgoing edges are defined.",
+      "scope_and_credit": "Vasilyev’s Definition 5.3 on page 21 gives the convention and uses it to specify the successor denoted by g.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second successor can wrap past M minus one. Taking the residue puts the result in the vertex set.",
+      "clause": "residue-edges",
+      "conclusion": "The alternatives give the directed graph of Definition 5.3 and describe the possible next residues of an integer orbit.",
+      "definitions": "The first is the residue at the image of the positive representative. The second adds M / 2 and reduces modulo M.",
+      "dependencies": "The construction uses the representative and the ceiling step. Lemma 5.5(a) relates the edges to actual orbits.",
+      "hypotheses": "The positive representative has the prescribed residue. The bound k ≥ 1 yields 0 < M / 2 < M.",
+      "nonvacuity": "Every vertex has two distinct successors for every admitted modulus, including the two vertices at M = 2.",
+      "quantifiers": "For every possible source and destination, the edge predicate evaluates the two successor alternatives.",
+      "scope_and_credit": "The directed graph belongs to Vasilyev’s Definition 5.3. Each edge gives a possible one-step residue change.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two destinations exhaust the vertices at M = 2. A self-loop is one of the possible directed edges.",
+      "clause": "transition-law",
+      "conclusion": "Each row has two nonzero probabilities whose sum is one, giving the equal-choice walk of Definition 5.3.",
+      "definitions": "The real-valued probability is one half when there is a directed edge and zero otherwise.",
+      "dependencies": "The transition formula depends on the edge relation and real division. Its probability interpretation uses the exponent bound.",
+      "hypotheses": "Under k ≥ 1 the destinations are distinct, so the predicate counts both possible outcomes once.",
+      "nonvacuity": "Every vertex has a probability row, and each closed class retains the full row mass of its vertices.",
+      "quantifiers": "The probability formula applies to every ordered pair of source and destination vertices.",
+      "scope_and_credit": "Vasilyev defines the residue chain on page 21. Lemma 5.5 relates its finite paths to uniform choices of starting values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reflexive closure allows a length-zero path to the same vertex. Nonemptiness excludes the empty set.",
+      "clause": "closed-classes",
+      "conclusion": "These three conditions recover the closed communicating classes in Definition 5.8. Strong connectivity and closure force maximality for mutual reachability.",
+      "definitions": "The predicate requires nonemptiness, closure under all outgoing edges, and reachability of every ordered pair in C.",
+      "dependencies": "The definition uses the edge relation and its reflexive-transitive closure on the finite residue domain.",
+      "hypotheses": "Edge closure keeps every path from a vertex of C within C, so reachability in the full graph yields internal reachability.",
+      "nonvacuity": "A finite nonempty directed graph has a sink among its strongly connected components, which supplies a closed class.",
+      "quantifiers": "The threshold hypothesis covers every finite set C satisfying the closed-class predicate, allowing multiple closed classes.",
+      "scope_and_credit": "These are the classes of Vasilyev’s Definition 5.8, and part (a) imposes its condition on every such class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero extension fixes the weights away from C. Every destination in C satisfies the balance equation, including vertices with self-loops.",
+      "clause": "stationary-distribution",
+      "conclusion": "For each s the equation sums the inflow μ(r)P(r,s). Nonnegativity and normalization imply that every weight is at most one.",
+      "definitions": "Lean specifies real nonnegative weights, zero extension outside the class, normalization, and the stationary balance equation.",
+      "dependencies": "The probability equations apply to the restricted equal-choice chain of Definition 5.3 and use real weights.",
+      "hypotheses": "Closure keeps each transition from C within C. Strong connectivity makes the restricted finite chain irreducible.",
+      "nonvacuity": "Every finite irreducible chain has a unique stationary probability distribution, as recorded in Definition 5.8.",
+      "quantifiers": "Each closed class has its own weight function μ. Its stationary equation is quantified over destinations in the class.",
+      "scope_and_credit": "The stationary distribution is that of Vasilyev’s Definition 5.8 on page 23. Its uniqueness identifies the witness in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty intersection contributes zero. When the class is contained in the up-set, the normalization gives mass one.",
+      "clause": "effective-up-frequency",
+      "conclusion": "The weighted sum gives π_C(S) of Definition 5.8. The logarithm identity in the excerpt supplies the comparison in the next clause.",
+      "definitions": "The Finset S in Lean represents the up residues A. The sum over C ∩ S is therefore the stationary mass on up vertices.",
+      "dependencies": "The finite intersection and sum use the residue encoding of membership and the stationary weights on the class.",
+      "hypotheses": "For a closed class the weights subject to the comparison are those satisfying the stationary equations.",
+      "nonvacuity": "At modulus two with the odd up-set, each transition row is uniform and the unique closed class has up-mass one half.",
+      "quantifiers": "For a given closed class and its stationary law, the sum ranges over residues belonging to both the class and the up-set.",
+      "scope_and_credit": "Vasilyev calls the quantity effective up-frequency in Definition 5.8 and compares it with natural density in Table 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is strict. A class at or above the threshold would fail that comparison.",
+      "clause": "strict-subcritical-hypothesis",
+      "conclusion": "The conjunction of these strict comparisons forms the antecedent of the positive boundedness implication.",
+      "definitions": "Real.log 2 / Real.log 3 gives the base-three logarithm of two by change of base. The denominator is positive.",
+      "dependencies": "The comparison depends on Definition 5.8 for finite irreducible stationarity and on the change-of-base identity.",
+      "hypotheses": "Each closed class has a unique stationary probability distribution, so the existential witness tests precisely the paper’s π_C(S).",
+      "nonvacuity": "The odd up-set at modulus two has up-mass one half, strictly below log base three of two since 3 < 4.",
+      "quantifiers": "For every closed class the premise asks for its own stationary μ with effective up-frequency below the common threshold.",
+      "scope_and_credit": "This is the premise of Question 7.9(a) and Theorem 5.9(a). Theorem 5.9(a) gives density-one descent below the starting value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero enforces x ≤ B. The positive start includes x = 1, and fixed points and longer cycles both satisfy the same bound.",
+      "clause": "orbitwise-boundedness",
+      "conclusion": "A bounded orbit repeats a state and becomes periodic by determinism. An eventually periodic orbit has a maximum over its finite prefix and one period.",
+      "definitions": "The function-iterate notation gives repeated composition of the same step, with the zero-fold iterate the identity.",
+      "dependencies": "Equivalence to the definition on page 2 uses determinism and the finiteness of every bounded subset of positive integers.",
+      "hypotheses": "The initial value is positive, and both ceiling branches preserve positivity through every iterate.",
+      "nonvacuity": "For the empty up-set each orbit stays at most its starting value, giving an instance of the proposed bound.",
+      "quantifiers": "For each positive starting value the conclusion places the existential natural bound before the universal time index.",
+      "scope_and_credit": "This is the affirmative conclusion of Vasilyev’s Question 7.9(a), including the odd up-set case of Collatz no-divergence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32ca833455d73fff0d11429a5841344d206d68e7ca9d28a98c21f4f6ade2c9bf",
+  "repository": "lean4human/L4H-20261210-133549-BAA7-VasilyevSubcriticalPeriodicBoundedQuestion79a",
+  "reviewer_operation": "site-review-Rrn-mnQK7DGLlUyISjCSTT_h9OWbPepa91WyzHMxiq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the periodic input encoding, the two ceiling steps, the positive representative, the directed successors and their transition law, the closed classes, the stationary probabilities, the effective up-frequency, the strict threshold for every closed class, and the bound for each positive orbit at every time. The fixed source is Vasilyev’s Question 7.9(a) on page 33 with Definitions 1.1, 5.3, and 5.8 on pages 2, 21, and 23 and the periodicity convention on page 5. Finite irreducible stationarity identifies the existential weights with the distributions in the paper. The positive target is equivalent to eventual periodicity of all orbits. Theorem 5.9(a) proves density-one descent below the starting value. Corollary 5.12 proves boundedness under uniform descent.",
+  "source_digest": "4d02e0dc60ea80c3a576c50ac947e376f1e8f10eea2579b99b22c272063c94ed",
+  "target_id": "proposition"
+}

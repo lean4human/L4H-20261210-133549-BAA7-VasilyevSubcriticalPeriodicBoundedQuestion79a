@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Put $M=2^k$ and let $V=\\mathbb{Z}/M\\mathbb{Z}$. Periodicity means that there is a subset $A\\subseteq V$ with $S=\\{x\\in\\mathbb{Z}_{>0}:x\\bmod M\\in A\\}$.",
+      "id": "periodic-domain",
+      "lean_fragment": "  ∀ (k : ℕ), 1 ≤ k → ∀ (S : Finset (Fin (2 ^ k))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in\\mathbb{Z}_{>0}$ define\n$$\nU(x)=\\left\\lceil\\frac{3x}{2}\\right\\rceil,\\qquad D(x)=\\left\\lceil\\frac{x}{2}\\right\\rceil,\\qquad\nT_S(x)=\n\\begin{cases}\nU(x), & x\\in S,\\\\\nD(x), & x\\notin S.\n\\end{cases}\n$$",
+      "id": "up-down-step",
+      "lean_fragment": "def VasilyevQuestion79a.step {k : ℕ} (S : Finset (Fin (2 ^ k))) (x : ℕ) : ℕ :=\n  if VasilyevQuestion79a.residue k x ∈ S then (3 * x + 1) / 2 else (x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\in V$, let $\\widehat r$ be its representative in $\\{1,\\ldots,M\\}$, so the zero residue is represented by $M$.",
+      "id": "positive-representative",
+      "lean_fragment": "def VasilyevQuestion79a.positiveRepresentative {k : ℕ} (r : Fin (2 ^ k)) : ℕ :=\n  if r.val = 0 then 2 ^ k else r.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $g(r)=T_S(\\widehat r)\\bmod M$. The graph $R_k(S)$ has vertex set $V$ and the two edges\n$$\nr\\longrightarrow g(r),\\qquad r\\longrightarrow g(r)+M/2\n$$\nat each vertex $r$, with both destinations interpreted modulo $M$.",
+      "id": "residue-edges",
+      "lean_fragment": "def VasilyevQuestion79a.Edge {k : ℕ} (S : Finset (Fin (2 ^ k))) (r s : Fin (2 ^ k)) : Prop :=\n  let g := VasilyevQuestion79a.residue k\n    (VasilyevQuestion79a.step S (VasilyevQuestion79a.positiveRepresentative r))\n  s = g ∨ s = VasilyevQuestion79a.residue k (g.val + (2 ^ k) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The residue chain follows each edge with probability $1/2$. Write $P(r,s)$ for its transition probability from $r$ to $s$, equal to zero when there is no edge.",
+      "id": "transition-law",
+      "lean_fragment": "noncomputable def VasilyevQuestion79a.transition {k : ℕ}\n    (S : Finset (Fin (2 ^ k))) (r s : Fin (2 ^ k)) : ℝ := by\n  classical\n  exact if VasilyevQuestion79a.Edge S r s then 1 / 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A closed class $C$ is a nonempty subset of $V$. Any two vertices in $C$ must be able to reach one another by directed paths inside the class, and both successors of each vertex of the class must also belong to it.",
+      "id": "closed-classes",
+      "lean_fragment": "def VasilyevQuestion79a.IsClosedClass {k : ℕ} (S C : Finset (Fin (2 ^ k))) : Prop :=\n  C.Nonempty ∧\n    (∀ r ∈ C, ∀ s, VasilyevQuestion79a.Edge S r s → s ∈ C) ∧\n    (∀ r ∈ C, ∀ s ∈ C, Relation.ReflTransGen (VasilyevQuestion79a.Edge S) r s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chain restricted to $C$ has a unique stationary distribution $\\mu_C\\colon C\\to[0,1]$, characterized by\n$$\n\\sum_{r\\in C}\\mu_C(r)=1,\\qquad\n\\mu_C(s)=\\sum_{r\\in C}\\mu_C(r)P(r,s)\\quad(s\\in C).\n$$",
+      "id": "stationary-distribution",
+      "lean_fragment": "def VasilyevQuestion79a.IsStationaryOn {k : ℕ} (S C : Finset (Fin (2 ^ k)))\n    (μ : Fin (2 ^ k) → ℝ) : Prop :=\n  (∀ r, 0 ≤ μ r) ∧\n    (∀ r, r ∉ C → μ r = 0) ∧\n    Finset.sum C μ = 1 ∧\n    (∀ s ∈ C, μ s = Finset.sum C (fun r => μ r * VasilyevQuestion79a.transition S r s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The effective up-frequency and the threshold are\n$$\n\\pi_C(S)=\\sum_{r\\in C\\cap A}\\mu_C(r),\\qquad \\log_3 2=\\frac{\\log 2}{\\log 3}.\n$$",
+      "id": "effective-up-frequency",
+      "lean_fragment": "noncomputable def VasilyevQuestion79a.effectiveUpFrequency {k : ℕ}\n    (S C : Finset (Fin (2 ^ k))) (μ : Fin (2 ^ k) → ℝ) : ℝ :=\n  Finset.sum (C ∩ S) μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "suppose $\\pi_C(S)<\\log_3 2$ for every closed class $C$ of the residue graph $R_k(S)$.",
+      "id": "strict-subcritical-hypothesis",
+      "lean_fragment": "    (∀ C, VasilyevQuestion79a.IsClosedClass S C →\n      ∃ μ, VasilyevQuestion79a.IsStationaryOn S C μ ∧\n        VasilyevQuestion79a.effectiveUpFrequency S C μ < Real.log 2 / Real.log 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every positive-integer orbit of $T_S$ be bounded? In terms of the iterates, the conclusion is\n$$\n\\forall x\\in\\mathbb{Z}_{>0}\\ \\exists B\\in\\mathbb{Z}_{\\ge 0}\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad T_S^n(x)\\le B\n$$",
+      "id": "orbitwise-boundedness",
+      "lean_fragment": "    ∀ x : ℕ, 0 < x → ∃ B : ℕ, ∀ n : ℕ, (VasilyevQuestion79a.step S)^[n] x ≤ B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-79ee9134003c4b90e67422701003b33e054e6159",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the published question as an implication from strict subcriticality in every closed class to boundedness of each individual orbit. The bound may depend on the starting value.",
+      "credit": "Oleg Vasilyev posed Question 7.9(a) in arXiv:2611.20344v2, page 33. His Theorem 5.9(a) gives density-one descent below the starting value, and Corollary 5.12 gives boundedness under uniform descent.",
+      "motivation": "The finite residue chain gives effective up-frequencies on its closed classes. The question asks whether those frequencies control each deterministic orbit over positive integers.",
+      "statement": "For every integer $k\\ge 1$ and every set $S$ of positive integers periodic modulo $2^k$, suppose $\\pi_C(S)<\\log_3 2$ for every closed class $C$ of the residue graph $R_k(S)$. Must every positive-integer orbit of $T_S$ be bounded? In terms of the iterates, the conclusion is\n$$\n\\forall x\\in\\mathbb{Z}_{>0}\\ \\exists B\\in\\mathbb{Z}_{\\ge 0}\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad T_S^n(x)\\le B\n$$",
+      "title": "Vasilyev’s Question 7.9(a) on bounded orbits of subcritical periodic up-down maps"
+    },
+    "zh": {
+      "contribution": "形式化保留原题的正向蕴含。若每个闭类的有效上升频率都严格低于阈值，则每个正起点各有一个界，对它的全部迭代成立。",
+      "credit": "Oleg Vasilyev 在 arXiv:2611.20344v2 第 33 页提出问题 7.9(a)。其定理 5.9(a) 给出密度一的起点能下降到自身以下，推论 5.12 给出一致下降时的全轨道有界性。",
+      "motivation": "有限剩余类链给出各闭类的有效上升频率。原题问这些频率能否控制每一条确定性的正整数轨道。",
+      "statement": "对任意整数 $k\\ge 1$ 和任意模 $2^k$ 周期的正整数集 $S$，假设剩余类图 $R_k(S)$ 的每个闭类 $C$ 都满足 $\\pi_C(S)<\\log_3 2$。问 $T_S$ 的每条正整数轨道是否都有界？用迭代表示，所问的结论是\n$$\n\\forall x\\in\\mathbb{Z}_{>0}\\ \\exists B\\in\\mathbb{Z}_{\\ge 0}\\ \\forall n\\in\\mathbb{Z}_{\\ge 0},\\qquad T_S^n(x)\\le B\n$$",
+      "title": "亚临界周期集的上升—下降映射轨道是否都有界（瓦西里耶夫问题 7.9(a)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133549-BAA7-VasilyevSubcriticalPeriodicBoundedQuestion79a",
+  "review_scope": {
+    "boundary_cases": "The modulus two is included. The zero residue has positive representative M. Time zero occurs in the bound, the start must be positive, and the threshold comparison is strict.",
+    "correspondence": {
+      "conclusion": "Each positive starting value has a natural bound on all of its iterates. Bounded deterministic positive-integer orbits repeat, and an eventually periodic orbit has a finite maximum.",
+      "correspondence": "Stationary existence and uniqueness identify the existential weights with the distributions in the paper. Zero extension represents the weights on the whole residue space. The per-orbit bound matches the boundedness convention on page 2.",
+      "definitions": "Definition 1.1 gives the ceiling steps. Definition 5.3 gives the residue graph and the half-probability transition rule. Definition 5.8 gives closed classes, their stationary distributions, and effective up-frequency.",
+      "hypotheses": "The natural exponent is at least one. The up-residue Finset represents an arbitrary positive-integer set periodic modulo 2^k. Every closed class has stationary mass on up residues strictly below the threshold.",
+      "reviewer": "site-review-Rrn-mnQK7DGLlUyISjCSTT_h9OWbPepa91WyzHMxiq0",
+      "scope": "The target registers Vasilyev’s Question 7.9(a) as an open question and fixes its affirmative proposition. The odd up-set recovers the no-divergence case for Collatz as an instance.",
+      "source_statement": "Question 7.9(a) on page 33 of arXiv:2611.20344v2 asks whether a power-of-two periodic up-down map is bounded when each closed class has effective up-frequency strictly below log base three of two."
+    },
+    "dependencies": "The correspondence uses finite Markov chain stationarity, the ceiling identities for division by two, and the equivalence of boundedness and eventual periodicity for deterministic integer orbits. Target.lean imports Mathlib.",
+    "domains": "The exponent is a natural number at least one, the residues form Fin (2 ^ k), and weights are real probability masses. The dynamics start in the positive naturals and stay there.",
+    "nonvacuity": "The empty up-set has stationary up-mass zero in every closed class. The odd up-set modulo two also meets the strict threshold, with one closed class of mass one half on its up residue.",
+    "preparer": "site-publication-79ee9134003c4b90e67422701003b33e054e6159",
+    "reviewer": "site-review-Rrn-mnQK7DGLlUyISjCSTT_h9OWbPepa91WyzHMxiq0",
+    "source_sha256": "4d02e0dc60ea80c3a576c50ac947e376f1e8f10eea2579b99b22c272063c94ed",
+    "target_digest": "0d7e1358e1e49e544f94b480129de8d6865449f9241c75325ff046cc93334760"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.9(a) under “Typical and periodic sets,” printed and PDF p. 33.",
+    "path": "README.md",
+    "prior_credit": "Vasilyev’s Theorem 5.9(a) proves that under the same hypotheses the set of starting values that eventually fall below themselves has natural density one. Theorem 5.11 and Corollary 5.12 prove boundedness under the stronger uniform-descent condition of Definition 5.10.",
+    "revision": "79ee9134003c4b90e67422701003b33e054e6159",
+    "sha256": "4d02e0dc60ea80c3a576c50ac947e376f1e8f10eea2579b99b22c272063c94ed"
+  },
+  "source_digest": "4d02e0dc60ea80c3a576c50ac947e376f1e8f10eea2579b99b22c272063c94ed",
+  "sources": {
+    "README.md": {
+      "sha256": "4d02e0dc60ea80c3a576c50ac947e376f1e8f10eea2579b99b22c272063c94ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Function\n\n/-- The residue of a natural number, represented in `[0, 2^k)`. -/\ndef VasilyevQuestion79a.residue (k x : ℕ) : Fin (2 ^ k) :=\n  ⟨x % (2 ^ k), Nat.mod_lt _ (Nat.two_pow_pos k)⟩\n\n/-- The representative in `[1, 2^k]` used in Definition 5.3. -/\ndef VasilyevQuestion79a.positiveRepresentative {k : ℕ} (r : Fin (2 ^ k)) : ℕ :=\n  if r.val = 0 then 2 ^ k else r.val\n\n/-- The periodic up-down map, where `S` is its set of up residues. -/\ndef VasilyevQuestion79a.step {k : ℕ} (S : Finset (Fin (2 ^ k))) (x : ℕ) : ℕ :=\n  if VasilyevQuestion79a.residue k x ∈ S then (3 * x + 1) / 2 else (x + 1) / 2\n\n/-- The two directed successors of each residue in Definition 5.3. -/\ndef VasilyevQuestion79a.Edge {k : ℕ} (S : Finset (Fin (2 ^ k))) (r s : Fin (2 ^ k)) : Prop :=\n  let g := VasilyevQuestion79a.residue k\n    (VasilyevQuestion79a.step S (VasilyevQuestion79a.positiveRepresentative r))\n  s = g ∨ s = VasilyevQuestion79a.residue k (g.val + (2 ^ k) / 2)\n\n/-- A nonempty, strongly connected set of residues with no outgoing edge. -/\ndef VasilyevQuestion79a.IsClosedClass {k : ℕ} (S C : Finset (Fin (2 ^ k))) : Prop :=\n  C.Nonempty ∧\n    (∀ r ∈ C, ∀ s, VasilyevQuestion79a.Edge S r s → s ∈ C) ∧\n    (∀ r ∈ C, ∀ s ∈ C, Relation.ReflTransGen (VasilyevQuestion79a.Edge S) r s)\n\n/-- For `k ≥ 1` each of the two distinct successors receives probability one half. -/\nnoncomputable def VasilyevQuestion79a.transition {k : ℕ}\n    (S : Finset (Fin (2 ^ k))) (r s : Fin (2 ^ k)) : ℝ := by\n  classical\n  exact if VasilyevQuestion79a.Edge S r s then 1 / 2 else 0\n\n/-- Stationary probability weights on a closed class, extended by zero outside it. -/\ndef VasilyevQuestion79a.IsStationaryOn {k : ℕ} (S C : Finset (Fin (2 ^ k)))\n    (μ : Fin (2 ^ k) → ℝ) : Prop :=\n  (∀ r, 0 ≤ μ r) ∧\n    (∀ r, r ∉ C → μ r = 0) ∧\n    Finset.sum C μ = 1 ∧\n    (∀ s ∈ C, μ s = Finset.sum C (fun r => μ r * VasilyevQuestion79a.transition S r s))\n\n/-- The stationary mass of the up residues in the class (Definition 5.8). -/\nnoncomputable def VasilyevQuestion79a.effectiveUpFrequency {k : ℕ}\n    (S C : Finset (Fin (2 ^ k))) (μ : Fin (2 ^ k) → ℝ) : ℝ :=\n  Finset.sum (C ∩ S) μ\n\n/-- Vasilyev's Question 7.9(a). Each closed class has a unique stationary distribution. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 1 ≤ k → ∀ (S : Finset (Fin (2 ^ k))),\n    (∀ C, VasilyevQuestion79a.IsClosedClass S C →\n      ∃ μ, VasilyevQuestion79a.IsStationaryOn S C μ ∧\n        VasilyevQuestion79a.effectiveUpFrequency S C μ < Real.log 2 / Real.log 3) →\n    ∀ x : ℕ, 0 < x → ∃ B : ℕ, ∀ n : ℕ, (VasilyevQuestion79a.step S)^[n] x ≤ B\n",
+    "state": "preparing",
+    "target_digest": "0d7e1358e1e49e544f94b480129de8d6865449f9241c75325ff046cc93334760"
+  },
+  "target_id": "proposition"
+}
