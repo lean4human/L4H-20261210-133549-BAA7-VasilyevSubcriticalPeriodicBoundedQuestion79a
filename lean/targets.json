@@ -24,6 +24,30 @@
           "value": "在亚临界条件下，有限剩余类链给出密度为一的起点最终低于自身的结论。本题问这些平稳频率能否进一步排除任一轨道趋于无穷大的可能性。取奇数为上升步集合，即得到 Collatz 轨道不发散的问题。"
         }
       },
+      "review": {
+        "boundary_cases": "The modulus two is included. The zero residue has positive representative M. Time zero occurs in the bound, the start must be positive, and the threshold comparison is strict.",
+        "correspondence": {
+          "conclusion": "Each positive starting value has a natural bound on all of its iterates. Bounded deterministic positive-integer orbits repeat, and an eventually periodic orbit has a finite maximum.",
+          "correspondence": "Stationary existence and uniqueness identify the existential weights with the distributions in the paper. Zero extension represents the weights on the whole residue space. The per-orbit bound matches the boundedness convention on page 2.",
+          "definitions": "Definition 1.1 gives the ceiling steps. Definition 5.3 gives the residue graph and the half-probability transition rule. Definition 5.8 gives closed classes, their stationary distributions, and effective up-frequency.",
+          "hypotheses": "The natural exponent is at least one. The up-residue Finset represents an arbitrary positive-integer set periodic modulo 2^k. Every closed class has stationary mass on up residues strictly below the threshold.",
+          "reviewer": "site-review-Rrn-mnQK7DGLlUyISjCSTT_h9OWbPepa91WyzHMxiq0",
+          "scope": "The target registers Vasilyev’s Question 7.9(a) as an open question and fixes its affirmative proposition. The odd up-set recovers the no-divergence case for Collatz as an instance.",
+          "source_statement": "Question 7.9(a) on page 33 of arXiv:2611.20344v2 asks whether a power-of-two periodic up-down map is bounded when each closed class has effective up-frequency strictly below log base three of two."
+        },
+        "dependencies": "The correspondence uses finite Markov chain stationarity, the ceiling identities for division by two, and the equivalence of boundedness and eventual periodicity for deterministic integer orbits. Target.lean imports Mathlib.",
+        "domains": "The exponent is a natural number at least one, the residues form Fin (2 ^ k), and weights are real probability masses. The dynamics start in the positive naturals and stay there.",
+        "evidence": {
+          "audit_sha256": "c1d35dc54cf22a8543c76269bcb980ca769365a3000b8a15c249932b4b7b5c70",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32ca833455d73fff0d11429a5841344d206d68e7ca9d28a98c21f4f6ade2c9bf"
+        },
+        "nonvacuity": "The empty up-set has stationary up-mass zero in every closed class. The odd up-set modulo two also meets the strict threshold, with one closed class of mass one half on its up residue.",
+        "preparer": "site-publication-79ee9134003c4b90e67422701003b33e054e6159",
+        "reviewer": "site-review-Rrn-mnQK7DGLlUyISjCSTT_h9OWbPepa91WyzHMxiq0",
+        "source_sha256": "4d02e0dc60ea80c3a576c50ac947e376f1e8f10eea2579b99b22c272063c94ed",
+        "target_digest": "0d7e1358e1e49e544f94b480129de8d6865449f9241c75325ff046cc93334760"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "79ee9134003c4b90e67422701003b33e054e6159",
         "sha256": "4d02e0dc60ea80c3a576c50ac947e376f1e8f10eea2579b99b22c272063c94ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0d7e1358e1e49e544f94b480129de8d6865449f9241c75325ff046cc93334760"
     }
   }
